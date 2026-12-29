@@ -1,0 +1,16 @@
+services:
+  database:
+    image: postgres:19-alpine
+    container_name: kippo-database
+    restart: always
+    environment:
+      - POSTGRES_USER='example'
+      - POSTGRES_PASSWORD='123456789'
+      - POSTGRES_DB='example'
+    volumes:
+      - 'data:/var/lib/postgresql/data'
+    ports:
+      - '5432:5432'
+
+volumes:
+  data:
